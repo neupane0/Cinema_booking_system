@@ -1,0 +1,62 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Application_Himal.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%: Page.Title %> - Cinema Booking System</title>
+    <link href="<%= ResolveUrl("~/Content/Site.css") %>?v=2" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="app-layout">
+
+ <!-- Sidebar Navigation -->
+   <aside class="sidebar">
+    <div class="sidebar-brand">
+      <a href="<%= ResolveUrl("~/Default.aspx") %>">
+<span class="brand-icon">&#127916;</span>
+           CinemaOS
+                    </a>
+       </div>
+
+    <div class="sidebar-section">
+        <div class="sidebar-section-title">Management</div>
+    <ul class="sidebar-nav">
+ <li><a href="<%= ResolveUrl("~/Default.aspx") %>"><span class="nav-icon">&#9671;</span> Dashboard</a></li>
+   <li><a href="<%= ResolveUrl("~/Forms/CustomerForm.aspx") %>"><span class="nav-icon">&#9823;</span> Customers</a></li>
+   <li><a href="<%= ResolveUrl("~/Forms/MovieForm.aspx") %>"><span class="nav-icon">&#9654;</span> Movies</a></li>
+       <li><a href="<%= ResolveUrl("~/Forms/TheatreHallForm.aspx") %>"><span class="nav-icon">&#9960;</span> Theatres &amp; Halls</a></li>
+              <li><a href="<%= ResolveUrl("~/Forms/ShowtimeForm.aspx") %>"><span class="nav-icon">&#9201;</span> Showtimes</a></li>
+            <li><a href="<%= ResolveUrl("~/Forms/TicketForm.aspx") %>"><span class="nav-icon">&#9903;</span> Tickets</a></li>
+  </ul>
+           </div>
+
+           <div class="sidebar-section">
+           <div class="sidebar-section-title">Analytics</div>
+   <ul class="sidebar-nav">
+      <li><a href="<%= ResolveUrl("~/Forms/UserTicketForm.aspx") %>"><span class="nav-icon">&#9998;</span> User Tickets</a></li>
+     <li><a href="<%= ResolveUrl("~/Forms/TheatreMovieForm.aspx") %>"><span class="nav-icon">&#9782;</span> Theatre Schedule</a></li>
+            <li><a href="<%= ResolveUrl("~/Forms/OccupancyForm.aspx") %>"><span class="nav-icon">&#9650;</span> Occupancy Report</a></li>
+      </ul>
+     </div>
+
+    <div class="sidebar-footer">
+     &copy; <%= DateTime.Now.Year %> CinemaOS &middot; Himal
+    </div>
+  </aside>
+
+          <!-- Main Content -->
+  <div class="main-content">
+      <div class="content-area">
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+      </div>
+            </div>
+
+        </div>
+    </form>
+</body>
+</html>
